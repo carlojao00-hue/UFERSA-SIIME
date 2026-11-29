@@ -21,10 +21,11 @@
       <div id="searchResult"><div class="card empty-state">Informe um CPF para consultar a ficha cadastrada.</div></div>
     </main>
   </div>
+  <script src="demo-data.js"></script>
   <script src="app.js"></script>
   <script>
     sidebarMount.innerHTML = SIIME.sidebarTemplate("professional");
-    SIIME.setupMobileMenu(); SIIME.initProfessional();
+    SIIME.setupMobileMenu(); SIIME.setupLogout(); SIIME.initProfessional();
   </script>
 </body>
 </html>

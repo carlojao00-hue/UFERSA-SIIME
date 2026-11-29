@@ -4,55 +4,28 @@
     session: "siime.session.v2"
   };
 
-  const seedPatients = [
-    {
-      id: "demo-ana",
-      name: "Ana Silva",
-      cpf: "12345678901",
-      birthDate: "1996-08-15",
-      bloodType: "O+",
-      allergies: "Penicilina",
-      medications: "Nenhum",
-      conditions: "Asma leve",
-      emergencyName: "Maria Silva",
-      emergencyPhone: "(84) 99999-1001",
-      password: "siime123"
-    },
-    {
-      id: "demo-carlos",
-      name: "Carlos Oliveira",
-      cpf: "98765432100",
-      birthDate: "1988-03-22",
-      bloodType: "A-",
-      allergies: "Nenhuma conhecida",
-      medications: "Losartana 50 mg",
-      conditions: "Hipertensão",
-      emergencyName: "Paula Oliveira",
-      emergencyPhone: "(84) 98888-2002",
-      password: "siime123"
-    },
-    {
-      id: "demo-livia",
-      name: "Lívia Santos",
-      cpf: "11122233344",
-      birthDate: "2001-12-09",
-      bloodType: "B+",
-      allergies: "Pólen",
-      medications: "Cetirizina sob orientação",
-      conditions: "Rinite alérgica",
-      emergencyName: "Rita Santos",
-      emergencyPhone: "(84) 97777-3003",
-      password: "siime123"
-    }
-  ];
+  const seedPatients = Array.isArray(window.SIIME_DEMO_DATA)
+    ? window.SIIME_DEMO_DATA.map(patient => ({ ...patient }))
+    : [];
 
   function getPatients() {
     const raw = localStorage.getItem(KEYS.patients);
-    if (!raw) {
-      localStorage.setItem(KEYS.patients, JSON.stringify(seedPatients));
-      return [...seedPatients];
+    let saved = [];
+    if (raw) {
+      try { saved = JSON.parse(raw); } catch (_) { saved = []; }
+      if (!Array.isArray(saved)) saved = [];
     }
-    try { return JSON.parse(raw); } catch (_) { return [...seedPatients]; }
+
+    const combined = seedPatients.map(seed => {
+      const local = saved.find(patient => patient.id === seed.id);
+      return local ? { ...seed, ...local } : { ...seed };
+    });
+
+    saved.forEach(patient => {
+      if (!combined.some(item => item.id === patient.id)) combined.push(patient);
+    });
+
+    return combined;
   }
 
   function savePatients(patients) {
@@ -238,7 +211,7 @@
         <nav class="side-nav">
           ${professional ? `
             <a href="profissional.html" class="active"><span class="nav-icon">⌕</span>Pesquisar paciente</a>
-            <a href="login.html"><span class="nav-icon">↗</span>Sair</a>
+            <a href="#" data-logout><span class="nav-icon">↗</span>Sair</a>
           ` : `
             <a href="dashboard.html" data-nav="dashboard"><span class="nav-icon">⌂</span>Início</a>
             <a href="ficha.html" data-nav="ficha"><span class="nav-icon">▤</span>Minha ficha</a>
@@ -388,6 +361,11 @@
     const result = document.querySelector("#searchResult");
     input.addEventListener("input", () => input.value = formatCPF(input.value));
     function search() {
+      if (!onlyDigits(input.value)) {
+        result.innerHTML = `<div class="card empty-state">Informe um CPF para realizar a pesquisa.</div>`;
+        input.focus();
+        return;
+      }
       const patient = findPatientByCPF(input.value);
       if (!patient) {
         result.innerHTML = `<div class="card empty-state">Nenhum paciente encontrado para este CPF.</div>`;
