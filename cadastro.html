@@ -6,7 +6,7 @@
   <title>Cadastro — SIIME</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="auth-page" style="place-items:start center; padding:24px 0;">
+<body class="auth-page" data-page="register" style="place-items:start center; padding:24px 0;">
   <main class="auth-card" style="width:min(760px, calc(100% - 32px));">
     <div class="brand"><div class="brand-mark">+</div><div class="brand-name">SIIME</div></div>
     <h1>Cadastro de paciente</h1>
@@ -30,8 +30,6 @@
     </form>
     <div class="auth-links">Já possui cadastro? <a href="login.html">Faça login</a></div>
   </main>
-  <script src="demo-data.js"></script>
-  <script src="app.js"></script>
-  <script>SIIME.initRegister();</script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

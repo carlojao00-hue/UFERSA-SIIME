@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acesso profissional — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page" data-page="professional-login">
+  <main class="auth-card">
+    <div class="brand"><div class="brand-mark">+</div><div class="brand-name">SIIME</div></div>
+    <h1>Área profissional</h1>
+    <p class="subtitle">Acesso restrito a profissionais autorizados</p>
+    <form id="professionalLoginForm">
+      <div class="field"><label for="crm">CRM</label><input id="crm" type="text" inputmode="numeric" placeholder="Digite seu CRM" required></div>
+      <div class="field"><label for="professionalPassword">Senha</label><input id="professionalPassword" type="password" placeholder="Digite sua senha" required></div>
+      <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      <p id="professionalLoginMessage" class="message"></p>
+    </form>
+    <div class="demo-note">As contas profissionais são criadas previamente pelo administrador. Não existe cadastro profissional público.</div>
+    <div class="auth-links"><a href="login.html">Voltar ao acesso do paciente</a></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

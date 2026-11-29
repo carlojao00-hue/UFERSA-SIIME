@@ -6,7 +6,7 @@
   <title>Login — SIIME</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="auth-page">
+<body class="auth-page" data-page="login">
   <main class="auth-card">
     <div class="brand"><div class="brand-mark">+</div><div class="brand-name">SIIME</div></div>
     <h1>Acesso ao sistema</h1>
@@ -17,15 +17,12 @@
       <button class="btn btn-primary btn-block" type="submit">Entrar</button>
       <p id="loginMessage" class="message"></p>
     </form>
-    <div class="demo-note"><strong>Demonstração:</strong> CPF 529.982.247-25 / senha siime123</div>
+    <div class="demo-note">Use uma conta de paciente criada nesta versão do SIIME. As contas antigas salvas apenas no navegador não são migradas automaticamente.</div>
     <div class="auth-links">
       Não tem conta? <a href="cadastro.html">Cadastre-se</a><br>
-      <a href="profissional.html">Área profissional</a>
+      <a href="profissional-login.html">Área profissional</a>
     </div>
   </main>
-  <script src="demo-data.js"></script>
-  <script src="app.js"></script>
-  <script type="module" src="firebase.js"></script>
-  <script>SIIME.initLogin();</script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

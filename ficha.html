@@ -6,7 +6,7 @@
   <title>Ficha médica — SIIME</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="ficha">
   <div class="app">
     <div id="sidebarMount"></div>
     <main class="main">
@@ -15,12 +15,6 @@
       <div id="fichaEdit" style="display:none"></div>
     </main>
   </div>
-  <script src="demo-data.js"></script>
-  <script src="app.js"></script>
-  <script>
-    sidebarMount.innerHTML = SIIME.sidebarTemplate("patient");
-    SIIME.setupMobileMenu(); SIIME.setupLogout(); SIIME.initFicha();
-    document.querySelector('[data-nav="ficha"]').classList.add("active");
-  </script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
