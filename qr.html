@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Emergência — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="sidebarMount"></div>
+    <main class="main">
+      <header class="topbar"><div><button class="mobile-menu" data-mobile-menu aria-label="Abrir menu">☰</button></div><div style="margin-right:auto;margin-left:10px;"><h1>QR Code de emergência</h1><p>Compartilhe apenas em situações de emergência</p></div></header>
+      <section class="qr-layout">
+        <div class="card">
+          <h2 id="patientNameQR"></h2>
+          <div class="qr-box"><div id="qrcode"></div></div>
+        </div>
+        <div class="card">
+          <h2>Como utilizar</h2>
+          <p>Escaneie o código com a câmera de outro dispositivo. A ficha de emergência será aberta sem necessidade de login.</p>
+          <div class="demo-note" id="qrUrl" style="word-break:break-all;"></div>
+          <a id="emergencyLink" class="btn btn-primary" target="_blank">Abrir ficha de emergência</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="qrcode.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    sidebarMount.innerHTML = SIIME.sidebarTemplate("patient");
+    SIIME.setupMobileMenu(); SIIME.setupLogout(); SIIME.initQR();
+    document.querySelector('[data-nav="qr"]').classList.add("active");
+  </script>
+</body>
+</html>

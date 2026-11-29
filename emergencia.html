@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de emergência — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="emergency-page">
+    <header class="emergency-header">
+      <div><h1 id="emergencyName">Paciente não localizado</h1><p id="emergencyCPF">Ficha de emergência SIIME</p></div>
+      <div class="brand-mark" style="background:white;color:var(--blue);">+</div>
+    </header>
+    <div id="emergencyContent"></div>
+  </main>
+  <script src="app.js"></script>
+  <script>SIIME.initEmergency();</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="sidebarMount"></div>
+    <main class="main">
+      <header class="topbar">
+        <div><button class="mobile-menu" data-mobile-menu aria-label="Abrir menu">☰</button></div>
+        <div style="margin-right:auto; margin-left:10px;"><h1>Minha saúde</h1><p>Painel do paciente</p></div>
+      </header>
+      <section class="cards">
+        <article class="card welcome-card"><div><h2 id="welcomeName">Bem-vindo!</h2><p>Seu resumo médico está disponível abaixo.</p></div><div style="font-size:42px;">⚕</div></article>
+        <article class="card metric"><span class="metric-label">Tipo sanguíneo</span><span class="metric-value" id="bloodType">-</span></article>
+        <article class="card metric"><span class="metric-label">Alergias</span><span class="metric-value" id="allergies">-</span></article>
+        <article class="card metric"><span class="metric-label">Medicamentos</span><span class="metric-value" id="medications">-</span></article>
+        <article class="card metric"><span class="metric-label">Condições médicas</span><span class="metric-value" id="conditions">-</span></article>
+        <div class="quick-actions">
+          <a class="btn btn-primary" href="ficha.html">▤ Acessar ficha médica</a>
+          <a class="btn btn-secondary" href="qr.html">▦ Gerar QR Code</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    sidebarMount.innerHTML = SIIME.sidebarTemplate("patient");
+    SIIME.setupMobileMenu(); SIIME.setupLogout(); SIIME.initDashboard();
+    document.querySelector('[data-nav="dashboard"]').classList.add("active");
+  </script>
+</body>
+</html>

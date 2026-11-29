@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel profissional — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="sidebarMount"></div>
+    <main class="main">
+      <header class="topbar"><div><button class="mobile-menu" data-mobile-menu aria-label="Abrir menu">☰</button></div><div style="margin-right:auto;margin-left:10px;"><h1>Painel profissional</h1><p>Pesquisa de pacientes por CPF</p></div></header>
+      <section class="card" style="margin-bottom:16px;">
+        <h2>Localizar paciente</h2>
+        <div class="search-row">
+          <input id="cpfSearch" maxlength="14" inputmode="numeric" placeholder="Digite o CPF com ou sem pontuação">
+          <button id="searchButton" class="btn btn-primary">Pesquisar</button>
+        </div>
+      </section>
+      <div id="searchResult"><div class="card empty-state">Informe um CPF para consultar a ficha cadastrada.</div></div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    sidebarMount.innerHTML = SIIME.sidebarTemplate("professional");
+    SIIME.setupMobileMenu(); SIIME.initProfessional();
+  </script>
+</body>
+</html>

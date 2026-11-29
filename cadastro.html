@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page" style="place-items:start center; padding:24px 0;">
+  <main class="auth-card" style="width:min(760px, calc(100% - 32px));">
+    <div class="brand"><div class="brand-mark">+</div><div class="brand-name">SIIME</div></div>
+    <h1>Cadastro de paciente</h1>
+    <p class="subtitle">Crie seu perfil médico fictício para demonstração</p>
+    <form id="registerForm" class="form-grid">
+      <div class="field span-2"><label for="name">Nome completo *</label><input id="name" name="name" required></div>
+      <div class="field"><label for="cpf">CPF *</label><input id="cpf" name="cpf" maxlength="14" inputmode="numeric" placeholder="000.000.000-00" required></div>
+      <div class="field"><label for="birthDate">Data de nascimento *</label><input id="birthDate" name="birthDate" type="date" required></div>
+      <div class="field"><label for="bloodType">Tipo sanguíneo *</label><select id="bloodType" name="bloodType" required><option value="">Selecione</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+      <div class="field"><label for="emergencyName">Nome do contato de emergência *</label><input id="emergencyName" name="emergencyName" required></div>
+      <div class="field span-2"><label for="emergencyPhone">Telefone do contato de emergência *</label><input id="emergencyPhone" name="emergencyPhone" type="tel" placeholder="(84) 99999-9999" required></div>
+      <div class="field"><label for="allergies">Alergias</label><textarea id="allergies" name="allergies" placeholder="Ex.: Nenhuma informada"></textarea></div>
+      <div class="field"><label for="medications">Medicamentos utilizados</label><textarea id="medications" name="medications" placeholder="Ex.: Nenhum informado"></textarea></div>
+      <div class="field span-2"><label for="conditions">Condições médicas</label><textarea id="conditions" name="conditions" placeholder="Ex.: Nenhuma informada"></textarea></div>
+      <div class="field"><label for="password">Senha *</label><input id="password" name="password" type="password" minlength="6" required></div>
+      <div class="field"><label for="confirmPassword">Confirmar senha *</label><input id="confirmPassword" name="confirmPassword" type="password" minlength="6" required></div>
+      <div class="span-2">
+        <button class="btn btn-primary btn-block" type="submit">Confirmar cadastro</button>
+        <p id="registerMessage" class="message"></p>
+      </div>
+    </form>
+    <div class="auth-links">Já possui cadastro? <a href="login.html">Faça login</a></div>
+  </main>
+  <script src="app.js"></script>
+  <script>SIIME.initRegister();</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand"><div class="brand-mark">+</div><div class="brand-name">SIIME</div></div>
+    <h1>Acesso ao sistema</h1>
+    <p class="subtitle">Sistema Integrado de Informações Médicas</p>
+    <form id="loginForm">
+      <div class="field"><label for="cpf">CPF</label><input id="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div>
+      <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Digite sua senha" required></div>
+      <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+    <div class="demo-note"><strong>Demonstração:</strong> CPF 123.456.789-01 / senha siime123</div>
+    <div class="auth-links">
+      Não tem conta? <a href="cadastro.html">Cadastre-se</a><br>
+      <a href="profissional.html">Área profissional</a>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script>SIIME.initLogin();</script>
+</body>
+</html>

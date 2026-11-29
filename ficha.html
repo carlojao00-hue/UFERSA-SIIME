@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha médica — SIIME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div id="sidebarMount"></div>
+    <main class="main">
+      <header class="topbar"><div><button class="mobile-menu" data-mobile-menu aria-label="Abrir menu">☰</button></div><div style="margin-right:auto;margin-left:10px;"><h1>Minha ficha médica</h1><p>Dados pessoais e informações de saúde</p></div></header>
+      <div id="fichaView"></div>
+      <div id="fichaEdit" style="display:none"></div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    sidebarMount.innerHTML = SIIME.sidebarTemplate("patient");
+    SIIME.setupMobileMenu(); SIIME.setupLogout(); SIIME.initFicha();
+    document.querySelector('[data-nav="ficha"]').classList.add("active");
+  </script>
+</body>
+</html>
