@@ -1,0 +1,26 @@
+SIIME — SISTEMA INTEGRADO DE INFORMAÇÕES MÉDICAS
+TODOS OS DIREITOS RESERVADOS
+
+Copyright (c) 2026
+Pedro Gabriel Abreu de Lima, João Carlos de Sousa e Luiz Gustavo da Silva Barros.
+
+Todos os direitos sobre este projeto, incluindo seu código-fonte, documentação,
+estrutura, identidade visual, logotipo e demais materiais originais, são
+reservados aos respectivos autores.
+
+Nenhuma licença de uso é concedida por meio da disponibilização pública deste
+repositório. Sem autorização prévia e expressa dos titulares dos direitos, não
+é permitido copiar, modificar, adaptar, distribuir, sublicenciar, publicar,
+comercializar ou criar obras derivadas deste projeto, no todo ou em parte,
+salvo quando uma exceção legal aplicável permitir.
+
+O acesso público ao repositório permite apenas sua visualização dentro dos
+recursos disponibilizados pela plataforma GitHub. Isso não constitui autorização
+para reutilização, redistribuição ou exploração do conteúdo.
+
+Para solicitar autorização de uso, reprodução ou distribuição, entre em
+contato com os autores por meio dos canais informados no repositório.
+
+Este aviso não substitui aconselhamento jurídico. A proteção e a titularidade
+de cada elemento podem depender da legislação aplicável e da contribuição
+efetivamente realizada por seus autores.
