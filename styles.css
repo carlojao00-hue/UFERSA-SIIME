@@ -20,6 +20,8 @@ a { color: var(--blue); }
 .auth-page::before, .auth-page::after { content: ""; position: fixed; width: 620px; height: 620px; border-radius: 50%; background: var(--blue); opacity: .98; z-index: -1; }
 .auth-page::before { left: -430px; top: -180px; }
 .auth-page::after { right: -470px; bottom: -240px; }
+body[data-page="professional-login"]::before,
+body[data-page="professional-login"]::after { background: #0D7377; }
 .auth-card { width: min(440px, calc(100% - 32px)); background: var(--white); border-radius: 18px; padding: 34px; box-shadow: 0 12px 35px rgba(49, 119, 202, .22); }
 .brand { display: flex; align-items: center; justify-content: center; gap: 11px; margin-bottom: 22px; }
 .brand-mark { width: 48px; height: 48px; border-radius: 12px; background: var(--blue); color: white; display: grid; place-items: center; font-size: 30px; font-weight: 800; line-height: 1; }
