@@ -285,9 +285,104 @@ async function initQR() {
     const url = new URL("emergencia.html", location.href); url.searchParams.set("id", token);
     document.querySelector("#qrUrl").textContent = url.toString();
     document.querySelector("#patientNameQR").textContent = patient.name;
+    document.querySelector("#bloodTypeQR").textContent = patient.bloodType || "Não informado";
+    document.querySelector("#allergiesQR").textContent = patient.allergies || "Não informado";
     document.querySelector("#emergencyLink").href = url.toString();
     document.querySelector("#qrcode").innerHTML = "";
     new QRCode(document.querySelector("#qrcode"), { text: url.toString(), width: 264, height: 264, colorDark: "#263746", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+    const downloadButton = document.querySelector("#downloadQR");
+    const printButton = document.querySelector("#printQR");
+    downloadButton.disabled = false;
+    printButton.disabled = false;
+    downloadButton.addEventListener("click", async () => {
+      try {
+        const qrCanvas = document.querySelector("#qrcode canvas");
+        const qrImage = document.querySelector("#qrcode img");
+        if (!qrCanvas && qrImage && !qrImage.complete) {
+          await new Promise((resolve, reject) => {
+            qrImage.addEventListener("load", resolve, { once: true });
+            qrImage.addEventListener("error", () => reject(new Error("qr-image-load-failed")), { once: true });
+          });
+        }
+        const qrSource = qrCanvas || (qrImage?.naturalWidth ? qrImage : null);
+        if (!qrSource) throw new Error("qr-image-unavailable");
+
+        const outputCanvas = document.createElement("canvas");
+        outputCanvas.width = 360;
+        const context = outputCanvas.getContext("2d");
+        if (!context) throw new Error("png-canvas-unavailable");
+
+        const textWidth = 300;
+        function wrapText(value, font) {
+          context.font = font;
+          const lines = [];
+          for (const paragraph of String(value).split(/\r?\n/)) {
+            let line = "";
+            for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+              if (context.measureText(word).width > textWidth) {
+                if (line) { lines.push(line); line = ""; }
+                let part = "";
+                for (const character of word) {
+                  if (part && context.measureText(part + character).width > textWidth) {
+                    lines.push(part);
+                    part = character;
+                  } else part += character;
+                }
+                line = part;
+              } else if (line && context.measureText(`${line} ${word}`).width > textWidth) {
+                lines.push(line);
+                line = word;
+              } else line = line ? `${line} ${word}` : word;
+            }
+            if (line || !lines.length) lines.push(line);
+          }
+          return lines;
+        }
+
+        const nameLines = wrapText(patient.name || "Paciente", "bold 24px Arial");
+        const allergyLines = wrapText(patient.allergies || "Não informado", "18px Arial");
+        let y = 28;
+        const nameY = y;
+        y += nameLines.length * 30 + 16;
+        const bloodLabelY = y;
+        y += 20;
+        const bloodValueY = y;
+        y += 24;
+        const allergiesLabelY = y;
+        y += 20;
+        const allergiesY = y;
+        y += allergyLines.length * 23 + 18;
+        const qrY = y;
+        outputCanvas.height = qrY + 264 + 28;
+
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, outputCanvas.width, outputCanvas.height);
+        context.fillStyle = "#263746";
+        context.textAlign = "center";
+        context.font = "bold 24px Arial";
+        nameLines.forEach((line, index) => context.fillText(line, 180, nameY + 25 + index * 30));
+        context.textAlign = "left";
+        context.fillStyle = "#6f8190";
+        context.font = "bold 16px Arial";
+        context.fillText("Tipo sanguíneo", 30, bloodLabelY + 14);
+        context.fillText("Alergias", 30, allergiesLabelY + 14);
+        context.fillStyle = "#263746";
+        context.font = "18px Arial";
+        context.fillText(patient.bloodType || "Não informado", 30, bloodValueY + 18);
+        allergyLines.forEach((line, index) => context.fillText(line, 30, allergiesY + 18 + index * 23));
+        context.drawImage(qrSource, 48, qrY, 264, 264);
+
+        const link = document.createElement("a");
+        const patientFileName = patient.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-|-$/g, "");
+        link.href = outputCanvas.toDataURL("image/png");
+        link.download = `qr-emergencia-${patientFileName || "paciente"}.png`;
+        link.click();
+      } catch (error) {
+        console.error(error);
+        document.querySelector("#qrUrl").textContent = "Não foi possível baixar o PNG com os dados médicos. Tente recarregar a página.";
+      }
+    });
+    printButton.addEventListener("click", () => window.print());
   } catch (error) { console.error(error); document.querySelector("#qrUrl").textContent = "Não foi possível gerar o QR Code. Verifique as regras do Firestore."; }
 }
 async function initEmergency() {

@@ -80,8 +80,14 @@ body[data-page="professional-login"]::after { background: #0D7377; }
 .info-row strong { color: var(--muted); font-size: 13px; }
 .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .qr-layout { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 18px; align-items: start; }
+.qr-medical-info { margin: 0 0 14px; }
+.qr-medical-info p { display: grid; gap: 3px; margin: 8px 0; overflow-wrap: anywhere; }
+.qr-medical-info strong { color: var(--muted); font-size: 13px; }
 .qr-box { min-height: 300px; background: #fafcff; border: 1px dashed #bdd5e4; border-radius: 12px; display: grid; place-items: center; padding: 18px; }
-.qr-box canvas, .qr-box table { max-width: 264px; }
+.qr-box canvas, .qr-box img { display: block; max-width: 100%; height: auto; }
+.qr-box table { max-width: 100%; }
+.qr-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.qr-actions .btn:disabled { opacity: .55; cursor: not-allowed; }
 .emergency-page { max-width: 900px; margin: 0 auto; padding: 24px; }
 .emergency-header { background: var(--blue); color: white; border-radius: 14px; padding: 24px; display: flex; justify-content: space-between; align-items: center; }
 .emergency-header h1 { margin: 0; }
@@ -117,4 +123,18 @@ body[data-page="professional-login"]::after { background: #0D7377; }
   .actions .btn { width: 100%; }
   .emergency-page { padding: 12px; }
   .emergency-header { align-items: flex-start; gap: 12px; }
+}
+
+@media print {
+  @page qr { margin: 0; }
+  body[data-page="qr"] { background: white; page: qr; }
+  body[data-page="qr"] .sidebar,
+  body[data-page="qr"] .topbar,
+  body[data-page="qr"] .qr-layout > .card:not(.qr-print-card),
+  body[data-page="qr"] .qr-actions { display: none !important; }
+  body[data-page="qr"] .app { display: block; min-height: 0; }
+  body[data-page="qr"] .main { padding: 0; }
+  body[data-page="qr"] .qr-layout { display: block; }
+  body[data-page="qr"] .qr-print-card { width: 300px; margin: 15mm auto; border: 0; box-shadow: none; }
+  body[data-page="qr"] .qr-box { border: 0; background: white; }
 }
